@@ -30,8 +30,6 @@ npm test
 npm start
 ```
 
-Open http://localhost:8000/. The public repository serves these files from its root.
-
 ## 🧪 Implementation details
 
 - The timer calculates remaining time from a wall-clock deadline rather than assuming an interval fires at a precise rate. A completed focus session credits its scheduled minutes to the local date on which it finished, once per settlement. Paused or reset sessions do not count as completed.

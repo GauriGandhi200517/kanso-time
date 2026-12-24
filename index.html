@@ -20,7 +20,22 @@
       <span><strong>Kanso<span class="brand-time"> time</span></strong><small>簡素 · SIMPLICITY</small></span>
     </a>
     <div class="top-actions">
-      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span id="theme-icon" aria-hidden="true">☾</span><span class="desktop-text" id="theme-label">Dark Zen</span></button>
+      <details class="theme-picker" id="theme-picker">
+        <summary class="icon-button" id="theme-toggle" aria-label="Choose theme, current theme Light Sand"><span class="theme-current-swatch" aria-hidden="true"></span><span class="desktop-text" id="theme-label">Light Sand</span><span aria-hidden="true">⌄</span></summary>
+        <div class="theme-menu">
+          <div class="theme-menu-heading"><div><span class="eyebrow">WABI-SABI</span><strong>Make it yours.</strong></div><button class="secondary theme-close" id="theme-close" type="button">Done</button></div>
+          <fieldset class="theme-options">
+            <legend>Choose your color palette</legend>
+            <label class="theme-option"><input name="theme" type="radio" value="light" checked><span class="theme-swatch" data-preview="light" aria-hidden="true"></span><span>Light Sand</span></label>
+            <label class="theme-option"><input name="theme" type="radio" value="dark"><span class="theme-swatch" data-preview="dark" aria-hidden="true"></span><span>Dark Zen</span></label>
+            <label class="theme-option"><input name="theme" type="radio" value="matcha"><span class="theme-swatch" data-preview="matcha" aria-hidden="true"></span><span>Matcha Forest</span></label>
+            <label class="theme-option"><input name="theme" type="radio" value="sakura"><span class="theme-swatch" data-preview="sakura" aria-hidden="true"></span><span>Sakura Blossom</span></label>
+            <label class="theme-option"><input name="theme" type="radio" value="ocean"><span class="theme-swatch" data-preview="ocean" aria-hidden="true"></span><span>Ocean Blue</span></label>
+            <label class="theme-option"><input name="theme" type="radio" value="lavender"><span class="theme-swatch" data-preview="lavender" aria-hidden="true"></span><span>Lavender Mist</span></label>
+          </fieldset>
+          <p>Your selection stays on this device.</p>
+        </div>
+      </details>
       <button class="icon-button" id="inspector-toggle" type="button" aria-expanded="false" aria-controls="inspector"><span aria-hidden="true">◫</span><span>Inspector</span></button>
     </div>
   </header>
@@ -28,7 +43,10 @@
   <main id="main" class="shell">
     <section class="intro" aria-labelledby="page-title">
       <div><span class="eyebrow">THE QUIET PRODUCTIVITY SPACE</span><h1 id="page-title">Focus on less.</h1><p>Give each moment the attention it deserves.</p></div>
-      <div class="date-panel"><span class="eyebrow">TODAY</span><strong id="today-date">—</strong><small>One step at a time.</small></div>
+      <div class="date-panel"><span class="eyebrow">TODAY · LOCAL TIME</span><time id="today-date" class="today-date">—</time><time id="live-clock" class="live-clock">—</time></div>
+    </section>
+    <section class="daily-intention" aria-label="Daily motivation">
+      <span class="intention-mark" aria-hidden="true">✳</span><div><span class="eyebrow">A NEW INTENTION EACH DAY</span><blockquote id="daily-quote">Give each moment the attention it deserves.</blockquote></div><span class="intention-aside">One step at a time.</span>
     </section>
     <section class="overview" aria-label="Today's focus statistics">
       <div><span class="stat-icon" aria-hidden="true">◉</span><span><small>Focus sessions</small><strong id="sessions">0</strong></span></div>

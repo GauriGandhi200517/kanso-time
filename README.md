@@ -9,11 +9,12 @@ Kanso Time is a minimalist, Japanese-inspired **Zen focus timer and timeboxing w
 ## ✨ Features
 
 - **Zen Focus Timer:** 25-minute focus, 5-minute short break, 15-minute long break, or a custom 1–180 minute focus or break. Animated SVG progress, pause/resume/reset, completion feedback and optional soft cue.
+- **Daily Intention & Clock:** A live local date and time, plus a new original motivational / anti-procrastination quote each calendar day. The quote remains stable for the day and rotates automatically at midnight. No third-party quote API.
 - **Kanso Task Flow:** Rule of 3 priorities per local calendar day, with editable titles and check-off progress.
 - **Visual Timeboxing:** A 24-hour visual daytime track with editable same-day timeboxes, conflict checks, chronological sorting and focus/life/rest categories.
 - **Ambient Soundscapes:** Four nonmusical procedural environmental sound textures — rain, ocean, bamboo rustle and brownian noise — synthesized in Web Audio, with mute, stop and volume controls. Starts only after a user gesture.
 - **Live Runtime Inspector:** Approximate animation FPS, DOM element count, JavaScript heap usage where the browser exposes it, and the actual AudioContext state.
-- **Wabi-Sabi Themes:** Light Sand and Dark Zen with responsive layouts, accessible labels and reduced-motion support.
+- **Wabi-Sabi Themes:** Six selectable palettes — Light Sand, Dark Zen, Matcha Forest, Sakura Blossom, Ocean Blue and Lavender Mist — in a keyboard-friendly swatch picker. The chosen theme is remembered locally. Responsive layouts and reduced-motion support.
 
 ## 🛠 Tech stack
 
@@ -28,7 +29,7 @@ npm test
 npm start
 ```
 
-Open http://localhost:8000/. If using the ready-made flat public archive, run `python3 -m http.server 8000` instead (its files are at the root).
+Open http://localhost:8000/. The files are at the root, so serving the directory directly also works.
 
 ## 🧪 Implementation details
 
@@ -42,7 +43,7 @@ Open http://localhost:8000/. If using the ready-made flat public archive, run `p
 
 ```
 index.html       — semantic dashboard
-styles.css       — responsive Light Sand / Dark Zen design
+styles.css       — responsive six-palette design
 engine.js        — pure timer, date, schedule and validation logic
 app.js           — app interaction, persistence, procedural sound and metrics
 icon.svg         — original open-orbit clock mark
@@ -51,7 +52,7 @@ package.json     — local development scripts
 README.md        — project documentation
 ```
 
-The app uses buildless static assets; no bundler or backend is required.
+The public app uses these static assets directly.
 
 ## 🔒 Privacy and limitations
 

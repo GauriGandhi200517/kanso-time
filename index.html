@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="engine.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="festivals.js" defer></script>
+  <script src="calendar.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to workspace</a>
@@ -43,7 +45,7 @@
   <main id="main" class="shell">
     <section class="intro" aria-labelledby="page-title">
       <div><span class="eyebrow">THE QUIET PRODUCTIVITY SPACE</span><h1 id="page-title">Focus on less.</h1><p>Give each moment the attention it deserves.</p></div>
-      <div class="date-panel"><span class="eyebrow">TODAY · LOCAL TIME</span><time id="today-date" class="today-date">—</time><time id="live-clock" class="live-clock">—</time></div>
+      <div class="date-panel"><span class="eyebrow">TODAY · LOCAL TIME</span><time id="today-date" class="today-date">—</time><time id="live-clock" class="live-clock">—</time><a class="calendar-jump" href="#festival-calendar">Festival calendar ↓</a></div>
     </section>
     <section class="daily-intention" aria-label="Daily motivation">
       <span class="intention-mark" aria-hidden="true">✳</span><div><span class="eyebrow">A NEW INTENTION EACH DAY</span><blockquote id="daily-quote">Give each moment the attention it deserves.</blockquote></div><span class="intention-aside">One step at a time.</span>
@@ -116,8 +118,47 @@
       <div class="timeline-legend" aria-label="Timebox categories"><span class="legend focus">Deep work</span><span class="legend life">Life / admin</span><span class="legend rest">Rest</span></div>
     </section>
 
+    <section class="card calendar-card" id="festival-calendar" aria-labelledby="calendar-title">
+      <div class="card-heading"><div><span class="eyebrow">04 · SEASONS</span><h2 id="calendar-title">Festival calendar</h2></div><span class="badge">INDIA & WORLD</span></div>
+      <p>Make space for celebrations, cultural traditions and days of remembrance.</p>
+      <div class="calendar-toolbar">
+        <div class="calendar-navigation" role="group" aria-label="Navigate month">
+          <button type="button" class="secondary calendar-arrow" id="cal-prev" aria-label="Previous month">‹</button>
+          <div class="calendar-month-label" id="cal-month-label" aria-live="polite"></div>
+          <button type="button" class="secondary calendar-arrow" id="cal-next" aria-label="Next month">›</button>
+          <button type="button" class="secondary" id="cal-today">Today</button>
+        </div>
+        <div class="calendar-jump-group">
+          <label class="sr-only" for="cal-month">Month</label><select id="cal-month" aria-label="Month"></select>
+          <label class="sr-only" for="cal-year">Year</label><input type="number" id="cal-year" aria-label="Year" min="1900" max="2100" step="1" inputmode="numeric">
+          <button type="button" class="secondary" id="cal-go">Go</button>
+        </div>
+      </div>
+      <div class="calendar-filters" role="group" aria-label="Festival region">
+        <button class="mode active" data-cal-filter="all" type="button" aria-pressed="true">All celebrations</button>
+        <button class="mode" data-cal-filter="india" type="button" aria-pressed="false">Indian</button>
+        <button class="mode" data-cal-filter="world" type="button" aria-pressed="false">International</button>
+      </div>
+      <div class="calendar-legend"><span class="festival-marker india">●</span> Indian <span class="festival-marker world">◆</span> International <span class="calendar-today-key">○</span> Today</div>
+      <div class="calendar-layout">
+        <div class="calendar-month-view">
+          <table class="calendar-table" aria-labelledby="cal-month-label">
+            <thead><tr><th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th></tr></thead>
+            <tbody id="cal-grid"></tbody>
+          </table>
+          <p class="calendar-keyboard">Select a day. Use arrow keys to move dates, Home/End for the week and Page Up/Down for months.</p>
+        </div>
+        <aside class="calendar-agenda">
+          <div class="calendar-day-section"><span class="eyebrow">SELECTED DAY</span><h3 id="cal-selected-date"></h3><div id="cal-day-events" aria-live="polite"></div></div>
+          <div class="calendar-month-section"><span class="eyebrow">THIS MONTH</span><h3 id="cal-count"></h3><div id="cal-month-events" class="calendar-month-events"></div></div>
+        </aside>
+      </div>
+      <p class="status-line" id="cal-status" role="status"></p>
+      <details class="calendar-sources"><summary>Calendar coverage &amp; date sources</summary><p>Curated major Indian and worldwide observances, not a complete global or local holiday list. Year-specific dates are supplied for 2026 and 2027; other years show only verified fixed annual observances. Dates may vary by local calendars, regions, traditions, and moon sightings. Observances do not necessarily mean a public holiday. Select a festival for its source.</p><div id="cal-sources"></div></details>
+    </section>
+
     <section class="card sound-card" aria-labelledby="sound-title">
-      <div class="card-heading"><div><span class="eyebrow">04 · STILLNESS</span><h2 id="sound-title">Ambient soundscapes</h2></div><span class="badge" id="sound-state">Off</span></div>
+      <div class="card-heading"><div><span class="eyebrow">05 · STILLNESS</span><h2 id="sound-title">Ambient soundscapes</h2></div><span class="badge" id="sound-state">Off</span></div>
       <p>Gentle, synthesized environmental noise. No recordings or external media.</p>
       <div class="sounds" role="group" aria-label="Select a soundscape">
         <button class="sound-choice" data-sound="rain" type="button" aria-pressed="false"><span aria-hidden="true">☂</span><strong>Rain</strong><small>Soft droplets</small></button>

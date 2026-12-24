@@ -11,6 +11,7 @@ Kanso Time is a minimalist, Japanese-inspired **Zen focus timer and timeboxing w
 - **Zen Focus Timer:** 25-minute focus, 5-minute short break, 15-minute long break, or a custom 1–180 minute focus or break. Animated SVG progress, pause/resume/reset, completion feedback and optional soft cue.
 - **Daily Intention & Clock:** A live local date and time, plus a new original motivational / anti-procrastination quote each calendar day. The quote remains stable for the day and rotates automatically at midnight. No third-party quote API.
 - **Kanso Task Flow:** Rule of 3 priorities per local calendar day, with editable titles and check-off progress.
+- **Festival Calendar:** Navigate months and years, jump to today, filter major Indian and international festivals, and see date details with source links. Covers curated fixed annual observances and verified movable dates for 2026–27; other years show fixed-date entries only. Not an exhaustive public-holiday list. Regional traditions and moon-sighting dates can vary.
 - **Visual Timeboxing:** A 24-hour visual daytime track with editable same-day timeboxes, conflict checks, chronological sorting and focus/life/rest categories.
 - **Ambient Soundscapes:** Four nonmusical procedural environmental sound textures — rain, ocean, bamboo rustle and brownian noise — synthesized in Web Audio, with mute, stop and volume controls. Starts only after a user gesture.
 - **Live Runtime Inspector:** Approximate animation FPS, DOM element count, JavaScript heap usage where the browser exposes it, and the actual AudioContext state.
@@ -29,7 +30,7 @@ npm test
 npm start
 ```
 
-Open http://localhost:8000/. The files are at the root, so serving the directory directly also works.
+Open http://localhost:8000/. The public repository serves these files from its root.
 
 ## 🧪 Implementation details
 
@@ -45,6 +46,8 @@ Open http://localhost:8000/. The files are at the root, so serving the directory
 index.html       — semantic dashboard
 styles.css       — responsive six-palette design
 engine.js        — pure timer, date, schedule and validation logic
+festivals.js     — curated sourced celebrations and pure calendar logic
+calendar.js      — interactive month view and festival agenda
 app.js           — app interaction, persistence, procedural sound and metrics
 icon.svg         — original open-orbit clock mark
 test.cjs         — automated logic tests
@@ -52,7 +55,11 @@ package.json     — local development scripts
 README.md        — project documentation
 ```
 
-The public app uses these static assets directly.
+The companion Site uses the same static assets under `dist/`.
+
+## 📅 Festival date sources
+
+The calendar bundles curated dates, no external API. See the in-app Calendar coverage & date sources and each festival’s source links, including Indian government calendars, UN observances, official national holiday calendars and religious heritage sources. Fixed dates are actual celebrations rather than substitute days off. Movable dates are only included for 2026 and 2027. Multiple entries on one date are intentional. Jewish holiday entries mark the first evening of observance; lunar dates are indicative.
 
 ## 🔒 Privacy and limitations
 

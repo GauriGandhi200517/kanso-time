@@ -37,3 +37,48 @@ test('daily motivation stays constant within a local day and changes at midnight
   assert.equal(E.dailyQuote(first),E.dailyQuote(last));assert.notEqual(E.dailyQuote(last),E.dailyQuote(next));
   for(let i=0;i<q.length+1;i++){const a=new Date(2026,0,1+i,12),b=new Date(2026,0,2+i,12);assert.notEqual(E.dailyQuote(a),E.dailyQuote(b))}
 });
+
+const F=require('./festivals.js');
+test('calendar month grid blanks, leap years, and year boundaries',()=>{
+  const feb=F.monthGrid(2028,1);
+  assert.equal(F.daysInMonth(2028,1),29);assert.equal(F.daysInMonth(2027,1),28);
+  assert.equal(F.daysInMonth(2100,1),28);assert.equal(F.daysInMonth(2000,1),29);
+  assert.equal(feb.length%7,0);assert.equal(feb.filter(v=>v!==null).length,29);
+  assert.equal(feb.indexOf(1),new Date(2028,1,1,12).getDay());
+  assert.deepEqual(F.shiftMonth(2026,11,31,1),{year:2027,month:0,day:31});
+  assert.deepEqual(F.shiftMonth(2028,0,31,1),{year:2028,month:1,day:29});
+});
+test('calendar key navigation uses civil local dates, no UTC parsing',()=>{
+  assert.deepEqual(F.localDate(new Date(2026,11,31,23,59)),{year:2026,month:11,day:31});
+  assert.deepEqual(F.keyMove(2026,11,31,'ArrowRight'),{year:2027,month:0,day:1});
+  assert.deepEqual(F.keyMove(2027,0,1,'ArrowLeft'),{year:2026,month:11,day:31});
+  assert.deepEqual(F.keyMove(2028,0,31,'PageDown'),{year:2028,month:1,day:29});
+  assert.equal(F.dayOfWeek(...Object.values(F.keyMove(2027,0,1,'Home'))),0);
+  assert.equal(F.dayOfWeek(...Object.values(F.keyMove(2027,0,1,'End'))),6);
+  assert.equal(F.dateKey(2027,0,2),'2027-01-02');assert.equal(F.validYear(2101),false);
+});
+test('festival lookup and all/India/International filters, fixed fallback',()=>{
+  assert.ok(F.dayEvents(2027,9,29,'india').some(x=>x.name==='Diwali'));
+  assert.ok(F.dayEvents(2027,9,29,'world').every(x=>x.name!=='Diwali'));
+  assert.ok(F.dayEvents(2027,9,28,'world').some(x=>x.name==='Deepavali (Singapore)'));
+  assert.ok(F.dayEvents(2026,11,25,'india').some(x=>x.name==='Christmas Day'));
+  assert.ok(F.dayEvents(2026,11,25,'world').some(x=>x.name==='Christmas Day'));
+  assert.ok(F.dayEvents(2035,0,26).some(x=>x.name==='Republic Day'));
+  assert.ok(F.monthEvents(2035,2).every(x=>x.year===0));
+  assert.ok(F.dayEvents(2027,2,10).some(x=>x.name==='Eid al-Fitr'&&/moon/i.test(x.note)));
+  assert.equal(F.dayEvents(2026,11,4).find(x=>x.name==='Hanukkah').note.includes('sundown'),true);
+  assert.ok(F.monthEvents(2027,9).every((x,i,a)=>i===0||a[i-1].day<=x.day));
+});
+test('every festival has valid date, source links and region; unique date/name/region keys',()=>{
+  assert.ok(F.rows.length>=190);
+  const seen=new Set();
+  for(const row of F.rows) {
+    assert.ok([0,2026,2027].includes(row.year));
+    const [m,d]=row.day.split('-').map(Number);
+    assert.ok(m>=1&&m<=12&&d>=1&&d<=F.daysInMonth(row.year||2026,m-1),row.name);
+    assert.ok(['india','world','both'].includes(row.region));
+    assert.ok(row.sources.length>0&&row.sources.every(x=>F.SOURCES[x]?.[1].startsWith('https://')),row.name);
+    const key=[row.year,row.day,row.name,row.region].join('|');
+    assert.ok(!seen.has(key),key);seen.add(key);
+  }
+});

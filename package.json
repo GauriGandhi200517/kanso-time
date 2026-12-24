@@ -1,0 +1,12 @@
+{
+  "name": "kanso-time",
+  "version": "1.0.0",
+  "description": "A minimalist, privacy-first focus timer and daily timebox planner.",
+  "private": true,
+  "scripts": {
+    "test": "node --test test.cjs",
+    "start": "python3 -m http.server 8000 "
+  },
+  "author": "Gauri Gandhi",
+  "license": "UNLICENSED"
+}

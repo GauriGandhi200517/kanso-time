@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="Kanso Time is a calm, private focus timer and daily timebox planner. Focus on less, achieve more.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Kanso Time — Focus on less.</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Kanso Time home">
+      <img src="icon.svg" alt="" width="46" height="46">
+      <span><strong>Kanso<span class="brand-time"> time</span></strong><small>簡素 · SIMPLICITY</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span id="theme-icon" aria-hidden="true">☾</span><span class="desktop-text" id="theme-label">Dark Zen</span></button>
+      <button class="icon-button" id="inspector-toggle" type="button" aria-expanded="false" aria-controls="inspector"><span aria-hidden="true">◫</span><span>Inspector</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><span class="eyebrow">THE QUIET PRODUCTIVITY SPACE</span><h1 id="page-title">Focus on less.</h1><p>Give each moment the attention it deserves.</p></div>
+      <div class="date-panel"><span class="eyebrow">TODAY</span><strong id="today-date">—</strong><small>One step at a time.</small></div>
+    </section>
+    <section class="overview" aria-label="Today's focus statistics">
+      <div><span class="stat-icon" aria-hidden="true">◉</span><span><small>Focus sessions</small><strong id="sessions">0</strong></span></div>
+      <div><span class="stat-icon" aria-hidden="true">◷</span><span><small>Focused minutes</small><strong id="focus-minutes">0</strong></span></div>
+      <div><span class="stat-icon" aria-hidden="true">✓</span><span><small>Priorities complete</small><strong id="priority-stat">0 / 3</strong></span></div>
+    </section>
+
+    <div class="primary-grid">
+      <section class="card timer-card" aria-labelledby="timer-title">
+        <div class="card-heading"><div><span class="eyebrow">01 · PRESENCE</span><h2 id="timer-title">Zen focus timer</h2></div><span class="badge" id="session-state">Ready</span></div>
+        <div class="mode-tabs" id="modes" role="group" aria-label="Timer preset">
+          <button type="button" class="mode active" data-mode="focus" aria-pressed="true">Focus <span>25m</span></button>
+          <button type="button" class="mode" data-mode="short" aria-pressed="false">Short <span>5m</span></button>
+          <button type="button" class="mode" data-mode="long" aria-pressed="false">Long <span>15m</span></button>
+          <button type="button" class="mode" data-mode="custom" aria-pressed="false">Custom</button>
+        </div>
+        <div id="custom-controls" class="custom-controls" hidden>
+          <label>Minutes <input id="custom-minutes" type="number" min="1" max="180" step="1" value="45"></label>
+          <label>Count as <select id="custom-kind"><option value="focus">Focus</option><option value="break">Break</option></select></label>
+          <button type="button" class="secondary" id="apply-custom">Set</button>
+        </div>
+        <div class="timer-visual" id="timer-visual">
+          <svg viewBox="0 0 260 260" class="timer-ring" aria-hidden="true">
+            <circle class="ring-track" cx="130" cy="130" r="111"></circle>
+            <circle class="ring-outer" cx="130" cy="130" r="122"></circle>
+            <circle class="ring-progress" id="ring-progress" cx="130" cy="130" r="111" pathLength="100" transform="rotate(-90 130 130)"></circle>
+          </svg>
+          <div class="timer-center"><span class="eyebrow" id="timer-kind">DEEP FOCUS</span><strong id="timer-display" role="timer" aria-label="25 minutes remaining">25:00</strong><span class="timer-caption" id="timer-caption">Be here, now.</span></div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="primary" id="timer-action"><span aria-hidden="true" id="action-icon">▶</span><span id="action-label">Start session</span></button>
+          <button type="button" class="secondary" id="timer-reset">Reset</button>
+        </div>
+        <label class="check-label sound-cue"><input id="cue-toggle" type="checkbox"> Play a soft completion cue</label>
+        <p class="status-line" id="timer-status" role="status" aria-live="polite">Choose one thing and give it your time.</p>
+      </section>
+
+      <section class="card priorities-card" aria-labelledby="priority-title">
+        <div class="card-heading"><div><span class="eyebrow">02 · INTENTION</span><h2 id="priority-title">Kanso task flow</h2></div><span class="badge">RULE OF 3</span></div>
+        <p>Only three priorities. What would make today meaningful?</p>
+        <form id="priority-form" class="priority-form">
+          <label class="sr-only" for="priority-input">New priority</label><input id="priority-input" maxlength="100" placeholder="e.g. Finish portfolio README" autocomplete="off" required><button class="primary small" type="submit">Add</button>
+        </form>
+        <div id="priority-list" class="priorities" aria-label="Today's priorities"></div>
+        <p class="status-line" id="priority-status" role="status"></p>
+        <div class="note-card"><span aria-hidden="true">✳</span><div><strong>Less, but better.</strong><p>Three clear intentions take you further than twenty vague ones.</p></div></div>
+      </section>
+    </div>
+
+    <section class="card timeline-card" aria-labelledby="timeline-title">
+      <div class="card-heading"><div><span class="eyebrow">03 · RHYTHM</span><h2 id="timeline-title">Visual timeboxing</h2></div><span class="badge" id="block-total">0 blocks</span></div>
+      <p>Make room for deep work, life, and rest across your day.</p>
+      <div class="timeline-scale" aria-label="24-hour timebox overview">
+        <div class="time-labels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <div class="timeline-track" id="timeline-track"></div>
+      </div>
+      <form id="block-form" class="block-form">
+        <label class="block-name">Activity<input id="block-name" type="text" maxlength="100" placeholder="Deep work" required></label>
+        <label>From<input id="block-start" type="time" required value="09:00"></label>
+        <label>To<input id="block-end" type="time" required value="10:00"></label>
+        <label>Category<select id="block-kind"><option value="focus">Deep work</option><option value="life">Life / admin</option><option value="rest">Rest</option></select></label>
+        <button class="primary" id="block-submit" type="submit">Add block</button>
+        <button class="secondary" id="block-cancel" type="button" hidden>Cancel edit</button>
+      </form>
+      <p class="status-line" id="block-status" role="status"></p>
+      <div class="block-list" id="block-list"></div>
+      <div class="timeline-legend" aria-label="Timebox categories"><span class="legend focus">Deep work</span><span class="legend life">Life / admin</span><span class="legend rest">Rest</span></div>
+    </section>
+
+    <section class="card sound-card" aria-labelledby="sound-title">
+      <div class="card-heading"><div><span class="eyebrow">04 · STILLNESS</span><h2 id="sound-title">Ambient soundscapes</h2></div><span class="badge" id="sound-state">Off</span></div>
+      <p>Gentle, synthesized environmental noise. No recordings or external media.</p>
+      <div class="sounds" role="group" aria-label="Select a soundscape">
+        <button class="sound-choice" data-sound="rain" type="button" aria-pressed="false"><span aria-hidden="true">☂</span><strong>Rain</strong><small>Soft droplets</small></button>
+        <button class="sound-choice" data-sound="ocean" type="button" aria-pressed="false"><span aria-hidden="true">≈</span><strong>Ocean waves</strong><small>Slow swells</small></button>
+        <button class="sound-choice" data-sound="bamboo" type="button" aria-pressed="false"><span aria-hidden="true">❋</span><strong>Bamboo forest</strong><small>Wind & rustle</small></button>
+        <button class="sound-choice" data-sound="brown" type="button" aria-pressed="false"><span aria-hidden="true">≋</span><strong>Brownian noise</strong><small>Deep hush</small></button>
+      </div>
+      <div class="sound-controls">
+        <button type="button" class="secondary" id="sound-stop" disabled>Stop</button>
+        <button type="button" class="secondary" id="sound-mute" aria-pressed="false" disabled>Mute</button>
+        <label class="volume-label">Volume <input id="volume" type="range" min="0" max="100" value="25" aria-label="Ambient sound volume"><span id="volume-value">25%</span></label>
+      </div>
+      <p class="status-line" id="sound-status" role="status">Choose a sound to begin. Audio never starts automatically.</p>
+    </section>
+
+    <aside id="inspector" class="card inspector" hidden aria-labelledby="inspector-title">
+      <div class="card-heading"><div><span class="eyebrow">DEVELOPER TOOLS</span><h2 id="inspector-title">Live runtime inspector</h2></div><button id="inspector-close" class="secondary" type="button">Close</button></div>
+      <p>Local runtime measurements, not official Chrome DevTools or Core Web Vitals. FPS pauses when the drawer is closed; memory support varies by browser.</p>
+      <div class="inspector-grid">
+        <div><small>Animation FPS</small><strong id="fps">—</strong><p>Approximate requestAnimationFrame cadence</p></div>
+        <div><small>JavaScript heap</small><strong id="heap">Unavailable</strong><p>Chromium-specific memory API, when exposed</p></div>
+        <div><small>DOM elements</small><strong id="dom-count">—</strong><p>Live document element count</p></div>
+        <div><small>AudioContext</small><strong id="audio-state">Not created</strong><p>Actual Web Audio runtime state</p></div>
+      </div>
+    </aside>
+  </main>
+  <footer class="footer"><span>Kanso Time <span class="dot-divider">·</span> Created by <strong>Gauri Gandhi</strong></span><span>Private by design. Saved in this browser.</span></footer>
+</body>
+</html>
